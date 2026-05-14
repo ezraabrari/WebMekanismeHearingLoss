@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NIHL — Noise-Induced Hearing Loss</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0c0f18;
+  --ink2: #141824;
+  --ink3: #1c2236;
+  --muted: #3d4a6a;
+  --dim: #273050;
+  --text: #dce8ff;
+  --text-soft: #8a9ec4;
+  --text-dim: #4a5878;
+  --accent: #3d7fff;
+  --accent-glow: rgba(61,127,255,0.25);
+  --danger: #ff3b3b;
+  --danger-glow: rgba(255,59,59,0.2);
+  --warn: #ffb020;
+  --safe: #1dd6a0;
+  --safe-glow: rgba(29,214,160,0.2);
+  --mono: 'DM Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Background orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(61,127,255,0.12) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  animation: drift1 14s ease-in-out infinite;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,59,59,0.08) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  animation: drift2 18s ease-in-out infinite;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(29,214,160,0.07) 0%, transparent 70%);
+  top: 40%; left: 55%;
+  animation: drift1 10s ease-in-out infinite reverse;
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(40px, 30px); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(-30px, -20px); }
+}
+
+/* Grid lines background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(61,127,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,127,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(61,127,255,0.1);
+  border: 1px solid rgba(61,127,255,0.25);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: blink 1.6s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(52px, 9vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 12px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero-title .accent-word {
+  background: linear-gradient(135deg, #3d7fff 0%, #7ab4ff 50%, #3dffd4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(20px, 3.5vw, 40px);
+  color: var(--text-soft);
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-desc {
+  max-width: 560px;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-soft);
+  line-height: 1.75;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-desc strong {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 52px;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(61,127,255,0.35);
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-hero-primary:hover {
+  background: #5590ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(61,127,255,0.45);
+}
+
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-hero-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  animation: fadeUp 0.8s 0.8s ease both;
+}
+
+.scroll-arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
+  transform: rotate(45deg);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: rotate(45deg) translateY(0); opacity: 0.4; }
+  50% { transform: rotate(45deg) translateY(5px); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION DIVIDER ─────────────────────────────────── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 40px;
+  margin-bottom: 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--dim), transparent);
+}
+
+.divider-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ── SIMULATION SECTION ──────────────────────────────── */
+.sim-section {
+  padding: 80px 40px 100px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sim-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.sim-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--safe);
+  background: var(--safe-glow);
+  border: 1px solid rgba(29,214,160,0.3);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.sim-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 58px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.sim-subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-soft);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── SIMULATION GRID ─────────────────────────────────── */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+/* Card base */
+.card {
+  background: var(--ink2);
+  border: 1px solid rgba(61,127,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.4s;
+}
+
+/* ── EAR ANATOMY CARD ─────────────────────────────────── */
+.ear-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.card-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(61,127,255,0.08);
+}
+
+.card-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.card-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+.ear-view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  min-height: 380px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(61,127,255,0.03) 0%, transparent 70%);
+}
+
+.ear-img {
+  max-height: 320px;
+  max-width: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 30px rgba(61,127,255,0.12));
+  transition: filter 0.5s;
+}
+
+/* Hotspots */
+.hs {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.hs-dot {
+  width: 18px; height: 18px;
+  background: var(--accent);
+  border: 3px solid rgba(255,255,255,0.85);
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.2s, background 0.3s;
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+
+.hs-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hs-ring 2.2s infinite;
+}
+
+@keyframes hs-ring {
+  0%   { transform: scale(0.7); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.hs:hover .hs-dot { transform: scale(1.25); }
+
+.hs.active .hs-dot {
+  background: var(--warn);
+  border-color: #fff;
+  box-shadow: 0 0 14px rgba(255,176,32,0.5);
+}
+
+.hs.active .hs-dot::after { border-color: var(--warn); }
+
+/* Popup */
+.hs-popup {
+  position: absolute;
+  top: -6px;
+  left: 26px;
+  width: 230px;
+  background: rgba(12, 15, 24, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(61,127,255,0.3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.18s, transform 0.18s;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  z-index: 50;
+}
+
+.hs.active .hs-popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.hs-popup-name {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hs-popup-name.danger { color: var(--danger); }
+
+.hs-popup-body {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.hs-popup-stat {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(61,127,255,0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.hs-popup-stat-key { color: var(--text-dim); }
+.hs-popup-stat-val { color: var(--danger); font-weight: 500; }
+
+/* ── SLIDER CARD ──────────────────────────────────────── */
+.slider-card {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 24px 28px;
+}
+
+.db-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.db-left {}
+
+.db-caption {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.db-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.db-val {
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.35s;
+}
+
+.db-unit {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.risk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.35s;
+}
+
+.risk-desc {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  text-align: right;
+  transition: color 0.35s;
+}
+
+/* Slider track */
+.track-wrap {
+  position: relative;
+  height: 10px;
+  border-radius: 100px;
+  cursor: pointer;
+  background: linear-gradient(to right,
+    #1dd6a0 0%,
+    #7acc44 30%,
+    #ffb020 55%,
+    #ff6e20 75%,
+    #ff3b3b 100%
+  );
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.track-fog {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  background: rgba(12,15,24,0.55);
+  border-radius: 0 100px 100px 0;
+  transition: width 0.02s;
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px; height: 26px;
+  background: #fff;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.4);
+  transition: border-color 0.35s, box-shadow 0.35s;
+  z-index: 2;
+}
+
+.thumb:active { cursor: grabbing; }
+
+.track-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.track-ticks span:not(:first-child) { text-align: center; }
+.track-ticks span:last-child { text-align: right; }
+
+/* Exposure meter */
+.exposure-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(61,127,255,0.08);
+}
+
+.exposure-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  width: 90px;
+}
+
+.exposure-track {
+  flex: 1;
+  height: 6px;
+  background: var(--dim);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.exposure-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s, background 0.4s;
+}
+
+.exposure-value {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-soft);
+  width: 32px;
+  text-align: right;
+}
+
+/* ── RIGHT COL ────────────────────────────────────────── */
+.right-col {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── STEREOCILIA CARD ─────────────────────────────────── */
+.stereo-card {
+  flex: 1;
+  position: relative;
+  min-height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.stereo-canvas-bg {
+  position: absolute;
+  inset: 0;
+}
+
+#sCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stereo-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(12,15,24,0.98) 0%,
+    rgba(12,15,24,0.5) 50%,
+    rgba(12,15,24,0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.stereo-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stereo-badges { display: flex; flex-direction: column; gap: 6px; }
+
+.sbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.sbadge-blue {
+  background: rgba(61,127,255,0.2);
+  color: #90b8ff;
+  border: 1px solid rgba(61,127,255,0.35);
+}
+
+.sbadge-red {
+  background: rgba(255,59,59,0.2);
+  color: #ff9090;
+  border: 1px solid rgba(255,59,59,0.35);
+}
+
+.sbadge-green {
+  background: rgba(29,214,160,0.2);
+  color: #6effe0;
+  border: 1px solid rgba(29,214,160,0.35);
+}
+
+/* Tinnitus ring */
+.tinnitus-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.t-rings {
+  position: relative;
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.t-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255,176,32,0.55);
+  border-radius: 50%;
+  animation: tring 2s infinite;
+}
+
+.t-ring:nth-child(2) { animation-delay: 0.75s; }
+
+@keyframes tring {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.t-icon {
+  font-size: 20px;
+  color: var(--warn);
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  position: relative;
+  z-index: 1;
+}
+
+.t-icon.off {
+  color: var(--text-dim);
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.t-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: color 0.4s;
+}
+
+.stereo-bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+}
+
+.stereo-status-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  transition: color 0.4s;
+}
+
+.stereo-status-body {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* ── CELLULAR ANALYSIS CARD ──────────────────────────── */
+.analysis-card {
+  background: var(--ink2);
+  border: 1px solid rgba(61,127,255,0.1);
+  border-radius: 20px;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.analysis-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.analysis-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--safe);
+  margin-bottom: 2px;
+}
+
+.analysis-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.analysis-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(29,214,160,0.1);
+  border: 1px solid rgba(29,214,160,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--safe);
+  font-size: 18px;
+  font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.spark-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sparkline {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.sbar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.5s ease, background 0.5s;
+  min-height: 4px;
+}
+
+.recovery-num {
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: color 0.4s;
+}
+
+.recovery-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: right;
+  margin-top: 2px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.metric-chip {
+  background: var(--ink3);
+  border: 1px solid rgba(61,127,255,0.08);
+  border-radius: 12px;
+  padding: 10px;
+  transition: border-color 0.4s;
+}
+
+.mc-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.mc-val {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.4s;
+}
+
+/* ── FOOTER CTA ───────────────────────────────────────── */
+.footer-cta {
+  margin: 0 40px 80px;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 40px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #3d7fff, #2d5fd4);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(61,127,255,0.35);
+  transition: all 0.2s;
+}
+
+.report-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(61,127,255,0.45);
+}
+
+/* ── MODAL ───────────────────────────────────────────── */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.modal-bg.open { opacity: 1; pointer-events: auto; }
+
+.modal {
+  background: var(--ink2);
+  border: 1px solid rgba(61,127,255,0.25);
+  border-radius: 22px;
+  padding: 36px;
+  width: 460px;
+  max-width: 90vw;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transform: scale(0.96) translateY(16px);
+  transition: transform 0.25s;
+}
+
+.modal-bg.open .modal { transform: scale(1) translateY(0); }
+
+.modal-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.modal-h {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.rrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(61,127,255,0.08);
+  font-size: 13px;
+}
+
+.rrow:last-of-type { border-bottom: none; }
+.rrow-key { color: var(--text-soft); }
+.rrow-val { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--text); text-align: right; max-width: 220px; line-height: 1.4; }
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mbtn {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mbtn-outline {
+  background: transparent;
+  border: 1px solid var(--dim);
+  color: var(--text-soft);
+}
+
+.mbtn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.mbtn-fill {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  flex: 2;
+}
+
+.mbtn-fill:hover { background: #5590ff; }
+
+/* ── TOAST ───────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink3);
+  border: 1px solid rgba(61,127,255,0.3);
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 998;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-dot"></div>
+    Simulasi Medis Interaktif
+  </div>
+
+  <h1 class="hero-title">
+    <span class="accent-word">NIHL</span>
+  </h1>
+
+  <div class="hero-sub">Noise-Induced Hearing Loss</div>
+
+  <p class="hero-desc">
+    Setiap tahun, jutaan orang kehilangan pendengaran akibat paparan suara keras.
+    <strong>Kerusakan ini permanen</strong> — sel rambut koklea tidak dapat beregenerasi.
+    Pelajari mekanismenya secara interaktif.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number" style="color: var(--danger);">1.1B</div>
+      <div class="stat-label">Orang berisiko<br>secara global</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" style="color: var(--warn);">85dB</div>
+      <div class="stat-label">Batas aman<br>paparan suara</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" style="color: var(--accent);">15K</div>
+      <div class="stat-label">Sel rambut<br>per koklea</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" style="color: var(--safe);">0%</div>
+      <div class="stat-label">Kemampuan<br>regenerasi</div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#simulation" class="btn-hero-primary">
+      <span class="material-symbols-outlined" style="font-size:18px">play_circle</span>
+      Mulai Simulasi
+    </a>
+    <a href="#simulation" class="btn-hero-secondary">
+      <span class="material-symbols-outlined" style="font-size:18px">info</span>
+      Pelajari Lebih
+    </a>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-arrow"></div>
+    Scroll untuk simulasi
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DIVIDER
+═══════════════════════════════════════════════════════ -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <div class="divider-label">Anatomical Simulation</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIMULATION SECTION
+═══════════════════════════════════════════════════════ -->
+<section class="sim-section" id="simulation">
+
+  <div class="sim-header">
+    <div class="sim-tag">Interactive Lab</div>
+    <h2 class="sim-title">Struktur Telinga Manusia</h2>
+    <p class="sim-subtitle">Geser slider desibel dan klik hotspot anatomi untuk melihat efek kerusakan secara real-time.</p>
+  </div>
+
+  <div class="sim-grid">
+
+    <!-- EAR ANATOMY CARD -->
+    <div class="card ear-card" id="earCard">
+      <div class="card-top-bar">
+        <div>
+          <div class="card-label">Anatomical Overview</div>
+          <div class="card-title">Internal Ear Structure</div>
+        </div>
+        <div class="card-hint">Klik titik biru →</div>
+      </div>
+
+      <div class="ear-view">
+        <img class="ear-img" id="earImg"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkwkjD6OzrNvBqyoBnmNi3MtoIdcBZSc7_zlMeiGVf_BtaaPOwHuUmGGcxQ-VIRC1NHTcYb5nR3vTUwYnWIlN61UlE8U6ZpwbfGNBIdgyqgnbgcvHW52UaPWRz6qkDU92avFjuziGbvLusso4wB_vSpiXHwo2xeULDcR8G4DyCX8UDt2gIP044vPR5ptVf2dEa78MJXhaw8MNRpr2qErp9RMHTmY0CHISI6YWAV6N5Np4kIv0o4mRTnBoDa_AwbblxUJ9scJPsUhq"
+          alt="Ear cross-section anatomy diagram"/>
+
+        <!-- HS 1: Membrana Timpani -->
+        <div class="hs" style="top:47%;left:29%" id="h1" onclick="toggleHs('h1')">
+          <div class="hs-dot"></div>
+          <div class="hs-popup">
+            <div class="hs-popup-name">⬡ Membrana Timpani</div>
+            <div class="hs-popup-body">Gendang telinga — selaput tipis yang menangkap gelombang suara dan meneruskan getaran ke tulang pendengaran.</div>
+            <div class="hs-popup-stat">
+              <span class="hs-popup-stat-key">Tekanan Suara</span>
+              <span class="hs-popup-stat-val" id="h1v">— Pa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HS 2: Ossicles -->
+        <div class="hs" style="top:41%;left:44%" id="h2" onclick="toggleHs('h2')">
+          <div class="hs-dot"></div>
+          <div class="hs-popup">
+            <div class="hs-popup-name">⬡ Ossicles</div>
+            <div class="hs-popup-body">Tiga tulang terkecil di tubuh: malleus, incus, dan stapes. Memperkuat vibrasi sebelum dikirim ke koklea.</div>
+            <div class="hs-popup-stat">
+              <span class="hs-popup-stat-key">Amplifikasi</span>
+              <span class="hs-popup-stat-val">22× tekanan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HS 3: Organ of Corti -->
+        <div class="hs active" style="top:55%;left:56%" id="h3" onclick="toggleHs('h3')">
+          <div class="hs-dot"></div>
+          <div class="hs-popup" style="left:auto;right:26px;transform:translateX(6px)">
+            <div class="hs-popup-name danger">⚠ Organ of Corti</div>
+            <div class="hs-popup-body">Organ sensorik utama — berisi ribuan stereocilia. <strong style="color:var(--danger)">Kerusakan bersifat ireversibel.</strong></div>
+            <div class="hs-popup-stat">
+              <span class="hs-popup-stat-key">Kerusakan Sel</span>
+              <span class="hs-popup-stat-val" id="h3v">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HS 4: Koklea -->
+        <div class="hs" style="top:62%;left:50%" id="h4" onclick="toggleHs('h4')">
+          <div class="hs-dot"></div>
+          <div class="hs-popup" style="left:auto;right:26px;transform:translateX(6px)">
+            <div class="hs-popup-name">⬡ Koklea</div>
+            <div class="hs-popup-body">Struktur spiral berisi cairan yang mengubah gelombang mekanik menjadi impuls saraf menuju otak.</div>
+            <div class="hs-popup-stat">
+              <span class="hs-popup-stat-key">Sel Aktif</span>
+              <span class="hs-popup-stat-val" id="h4v">15,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Damage tint -->
+        <div id="dmgTint" style="position:absolute;inset:0;border-radius:50%;pointer-events:none;transition:background 0.5s;z-index:2;mix-blend-mode:overlay;"></div>
+      </div>
+    </div>
+
+    <!-- SLIDER CARD -->
+    <div class="card slider-card" id="sliderCard">
+      <div class="db-row">
+        <div class="db-left">
+          <div class="db-caption">Paparan Desibel</div>
+          <div class="db-readout">
+            <span class="db-val" id="dbVal">85</span>
+            <span class="db-unit">dB</span>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="risk-pill" id="riskPill">—</div>
+          <div class="risk-desc" id="riskDesc">—</div>
+        </div>
+      </div>
+
+      <div class="track-wrap" id="trackWrap">
+        <div class="track-fog" id="trackFog"></div>
+        <div class="thumb" id="thumb"></div>
+      </div>
+
+      <div class="track-ticks">
+        <span>60dB Aman</span>
+        <span>85dB Batas</span>
+        <span>110dB Bahaya</span>
+        <span>140dB Fatal</span>
+      </div>
+
+      <!-- Exposure bars -->
+      <div class="exposure-bar">
+        <div class="exposure-label">Sel Rusak</div>
+        <div class="exposure-track"><div class="exposure-fill" id="xDmg" style="width:0%;background:var(--danger)"></div></div>
+        <div class="exposure-value" id="xDmgV">0%</div>
+      </div>
+      <div class="exposure-bar">
+        <div class="exposure-label">Pemulihan</div>
+        <div class="exposure-track"><div class="exposure-fill" id="xRec" style="width:100%;background:var(--safe)"></div></div>
+        <div class="exposure-value" id="xRecV">100%</div>
+      </div>
+      <div class="exposure-bar">
+        <div class="exposure-label">Risiko NIHL</div>
+        <div class="exposure-track"><div class="exposure-fill" id="xNihl" style="width:0%;background:var(--warn)"></div></div>
+        <div class="exposure-value" id="xNihlV">0%</div>
+      </div>
+    </div>
+
+    <!-- RIGHT COL -->
+    <div class="right-col">
+
+      <!-- STEREOCILIA CANVAS -->
+      <div class="stereo-card card">
+        <div class="stereo-canvas-bg"><canvas id="sCanvas"></canvas></div>
+        <div class="stereo-grad"></div>
+
+        <div class="stereo-top">
+          <div class="stereo-badges">
+            <span class="sbadge sbadge-blue">Cochlear View</span>
+            <span class="sbadge sbadge-red" id="sBadgeTrauma" style="display:none">⚡ Trauma</span>
+            <span class="sbadge sbadge-green" id="sBadgeSafe">✓ Aman</span>
+          </div>
+
+          <div class="tinnitus-wrap">
+            <div id="tRingsWrap" style="display:none; position:relative; width:42px; height:42px; align-items:center; justify-content:center; display:none">
+              <div class="t-rings">
+                <div class="t-ring"></div>
+                <div class="t-ring"></div>
+                <span class="material-symbols-outlined t-icon">notifications_active</span>
+              </div>
+            </div>
+            <div id="tOffWrap" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center">
+              <span class="material-symbols-outlined t-icon off">notifications_off</span>
+            </div>
+            <div class="t-label" id="tLabel" style="color:var(--text-dim)">Tinnitus Off</div>
+          </div>
+        </div>
+
+        <div class="stereo-bottom">
+          <div class="stereo-status-title" id="sTitle">Stereocilia Normal</div>
+          <div class="stereo-status-body" id="sBody">Sel rambut dalam kondisi sehat. Paparan dalam batas aman.</div>
+        </div>
+      </div>
+
+      <!-- ANALYSIS CARD -->
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <div>
+            <div class="analysis-label">Tingkat Pemulihan</div>
+            <div class="analysis-title">Analisis Seluler</div>
+          </div>
+          <div class="analysis-icon">
+            <span class="material-symbols-outlined">biotech</span>
+          </div>
+        </div>
+
+        <div class="spark-row">
+          <div class="sparkline" id="sparkline"></div>
+          <div style="text-align:right">
+            <div class="recovery-num" id="recNum">100%</div>
+            <div class="recovery-tag" id="recTag">OPTIMAL</div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-chip">
+            <div class="mc-label">Sel Aktif</div>
+            <div class="mc-val" id="mcCells" style="color:var(--safe)">15,000</div>
+          </div>
+          <div class="metric-chip">
+            <div class="mc-label">Frekuensi</div>
+            <div class="mc-val" id="mcFreq" style="color:var(--accent)">4kHz</div>
+          </div>
+          <div class="metric-chip">
+            <div class="mc-label">Sesi</div>
+            <div class="mc-val" id="mcTimer" style="color:var(--text)">0:00</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end right-col -->
+  </div><!-- end sim-grid -->
+
+  <!-- Report button -->
+  <div style="display:flex;justify-content:center;margin-top:40px;">
+    <button class="report-btn" onclick="openModal()">
+      <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">clinical_notes</span>
+      Generate Diagnostic Report
+    </button>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL
+═══════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="modalBg" onclick="closeMB(event)">
+  <div class="modal">
+    <div class="modal-tag">⬡ NIHL-01 — Diagnostic Report</div>
+    <div class="modal-h">Laporan Analisis Pendengaran</div>
+    <div class="rrow"><span class="rrow-key">Level Paparan</span><span class="rrow-val" id="r-db">—</span></div>
+    <div class="rrow"><span class="rrow-key">Status Risiko</span><span class="rrow-val" id="r-risk">—</span></div>
+    <div class="rrow"><span class="rrow-key">Sel Rambut Aktif</span><span class="rrow-val" id="r-cells">—</span></div>
+    <div class="rrow"><span class="rrow-key">Tingkat Pemulihan</span><span class="rrow-val" id="r-rec">—</span></div>
+    <div class="rrow"><span class="rrow-key">Tinnitus</span><span class="rrow-val" id="r-tin">—</span></div>
+    <div class="rrow"><span class="rrow-key">Rekomendasi</span><span class="rrow-val" id="r-advice" style="color:var(--warn)">—</span></div>
+    <div class="modal-actions">
+      <button class="mbtn mbtn-outline" onclick="closeModal()">Tutup</button>
+      <button class="mbtn mbtn-fill" onclick="exportRep()">Export Laporan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────
+let db = 85;
+const DMIN = 60, DMAX = 140;
+let secs = 0;
+let activeHs = 'h3';
+let dragging = false;
+
+// ─── RISK DATA ────────────────────────────────────────────
+function risk(d) {
+  if (d < 70)  return { label:'AMAN',         c:'#1dd6a0', bg:'rgba(29,214,160,0.15)',  bd:'rgba(29,214,160,0.35)',  rec:100, dmg:0,  nihl:0,  desc:'Aman untuk paparan tanpa batas' };
+  if (d < 85)  return { label:'WASPADA',      c:'#8acc44', bg:'rgba(136,204,68,0.15)', bd:'rgba(136,204,68,0.35)', rec:92,  dmg:2,  nihl:8,  desc:'Aman untuk aktivitas normal' };
+  if (d < 95)  return { label:'BATAS AMAN',   c:'#ffb020', bg:'rgba(255,176,32,0.15)', bd:'rgba(255,176,32,0.35)', rec:72,  dmg:12, nihl:30, desc:'Maks 8 jam/hari (standar OSHA)' };
+  if (d < 105) return { label:'RISIKO TINGGI',c:'#ff7020', bg:'rgba(255,112,32,0.15)', bd:'rgba(255,112,32,0.35)', rec:42,  dmg:38, nihl:62, desc:'Kerusakan terjadi dalam 1 jam' };
+  if (d < 120) return { label:'BAHAYA',       c:'#ff3b3b', bg:'rgba(255,59,59,0.15)',  bd:'rgba(255,59,59,0.35)',  rec:14,  dmg:75, nihl:88, desc:'Kerusakan ireversibel dalam 2 menit' };
+  return             { label:'FATAL',         c:'#ff0066', bg:'rgba(255,0,102,0.15)',  bd:'rgba(255,0,102,0.35)',  rec:2,   dmg:98, nihl:99, desc:'Ketulian permanen seketika!' };
+}
+
+// ─── SLIDER ───────────────────────────────────────────────
+const tw  = document.getElementById('trackWrap');
+const tfog = document.getElementById('trackFog');
+const thumb = document.getElementById('thumb');
+
+function pct(d) { return (d - DMIN) / (DMAX - DMIN); }
+function fromPct(p) { return Math.round(DMIN + Math.max(0, Math.min(1, p)) * (DMAX - DMIN)); }
+
+function setDb(d) {
+  db = Math.max(DMIN, Math.min(DMAX, d));
+  const p = pct(db);
+  thumb.style.left = (p * 100) + '%';
+  tfog.style.width  = ((1 - p) * 100) + '%';
+  updateAll();
+}
+
+function getX(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
+
+thumb.addEventListener('mousedown',  e => { dragging = true; e.preventDefault(); });
+tw.addEventListener('mousedown', e => {
+  dragging = true;
+  const r = tw.getBoundingClientRect();
+  setDb(fromPct((getX(e) - r.left) / r.width));
+});
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const r = tw.getBoundingClientRect();
+  setDb(fromPct((getX(e) - r.left) / r.width));
+});
+document.addEventListener('mouseup', () => dragging = false);
+
+tw.addEventListener('touchstart', e => {
+  dragging = true;
+  const r = tw.getBoundingClientRect();
+  setDb(fromPct((e.touches[0].clientX - r.left) / r.width));
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!dragging) return;
+  const r = tw.getBoundingClientRect();
+  setDb(fromPct((e.touches[0].clientX - r.left) / r.width));
+}, { passive: true });
+document.addEventListener('touchend', () => dragging = false);
+
+// ─── UPDATE ALL ───────────────────────────────────────────
+function updateAll() {
+  const R = risk(db);
+
+  // DB number
+  document.getElementById('dbVal').textContent = db;
+  document.getElementById('dbVal').style.color = R.c;
+
+  // Risk pill
+  const pill = document.getElementById('riskPill');
+  pill.textContent = R.label;
+  pill.style.background = R.bg;
+  pill.style.color = R.c;
+  pill.style.border = `1px solid ${R.bd}`;
+
+  document.getElementById('riskDesc').textContent = R.desc;
+  document.getElementById('riskDesc').style.color = R.c;
+
+  // Thumb & card
+  thumb.style.borderColor = R.c;
+  thumb.style.boxShadow = `0 2px 14px ${R.bg}`;
+  document.getElementById('earCard').style.borderColor = `rgba(${hexToRgb(R.c)},0.25)`;
+
+  // Exposure bars
+  document.getElementById('xDmg').style.width  = R.dmg + '%';
+  document.getElementById('xDmgV').textContent = R.dmg + '%';
+  document.getElementById('xRec').style.width  = R.rec + '%';
+  document.getElementById('xRec').style.background = R.c;
+  document.getElementById('xRecV').textContent = R.rec + '%';
+  document.getElementById('xNihl').style.width = R.nihl + '%';
+  document.getElementById('xNihlV').textContent = R.nihl + '%';
+
+  // Hotspot stats
+  document.getElementById('h1v').textContent = `+${(db * 0.18).toFixed(1)} Pa`;
+  document.getElementById('h3v').textContent = R.dmg + '%';
+  document.getElementById('h4v').textContent = Math.round(15000 * R.rec / 100).toLocaleString('id');
+
+  // Damage tint
+  document.getElementById('dmgTint').style.background =
+    `radial-gradient(ellipse at 56% 54%, rgba(255,59,59,${R.dmg/100*0.3}) 0%, transparent 60%)`;
+
+  // Ear img filter
+  document.getElementById('earImg').style.filter =
+    `drop-shadow(0 4px 30px rgba(255,59,59,${R.dmg/100*0.4})) drop-shadow(0 4px 20px rgba(61,127,255,0.12))`;
+
+  // Tinnitus
+  const tin = db >= 100;
+  document.getElementById('tRingsWrap').style.display = tin ? 'flex' : 'none';
+  document.getElementById('tOffWrap').style.display   = tin ? 'none' : 'flex';
+  document.getElementById('tLabel').textContent = tin ? 'Tinnitus Aktif' : 'Tinnitus Off';
+  document.getElementById('tLabel').style.color = tin ? 'var(--warn)' : 'var(--text-dim)';
+
+  // Stereo badges
+  document.getElementById('sBadgeTrauma').style.display = db >= 90 ? 'inline-flex' : 'none';
+  document.getElementById('sBadgeSafe').style.display   = db >= 90 ? 'none' : 'inline-flex';
+
+  // Stereo status
+  if (db < 85) {
+    document.getElementById('sTitle').textContent = 'Stereocilia Normal';
+    document.getElementById('sBody').textContent  = 'Sel rambut dalam kondisi sehat. Paparan dalam batas aman.';
+  } else if (db < 100) {
+    document.getElementById('sTitle').textContent = 'Stres Mekanik';
+    document.getElementById('sBody').textContent  = 'Sel rambut mengalami kelelahan. Istirahat 24 jam diperlukan.';
+  } else if (db < 115) {
+    document.getElementById('sTitle').textContent = 'Cellular Degradation';
+    document.getElementById('sBody').textContent  = 'Kerusakan ireversibel pada stereocilia. Kehilangan pendengaran permanen.';
+    document.getElementById('sTitle').style.color = 'var(--danger)';
+  } else {
+    document.getElementById('sTitle').textContent = '⚠ Kerusakan Kritis';
+    document.getElementById('sBody').textContent  = 'Kehancuran masif — ketulian permanen seketika!';
+    document.getElementById('sTitle').style.color = 'var(--danger)';
+  }
+  if (db < 100) document.getElementById('sTitle').style.color = 'var(--text)';
+
+  // Recovery
+  document.getElementById('recNum').textContent = R.rec + '%';
+  document.getElementById('recNum').style.color = R.c;
+  document.getElementById('recTag').textContent =
+    R.rec > 80 ? 'OPTIMAL' : R.rec > 50 ? 'TERGANGGU' : R.rec > 15 ? 'KRITIS' : 'RUSAK PARAH';
+
+  const cells = Math.round(15000 * R.rec / 100);
+  document.getElementById('mcCells').textContent = cells.toLocaleString('id');
+  document.getElementById('mcCells').style.color = R.c;
+
+  // Sparkline
+  const sl = document.getElementById('sparkline');
+  sl.innerHTML = Array.from({length: 8}, (_, i) => {
+    const progFail = i / 7;
+    const h = Math.max(5, R.rec * (0.35 + 0.65 * (1 - progFail * (1 - R.rec/100))));
+    const op = 0.25 + 0.75 * (i / 7);
+    const color = (i >= 6 && R.rec < 50) ? 'var(--danger)' : R.c;
+    return `<div class="sbar" style="height:${h}%;background:${color};opacity:${op}"></div>`;
+  }).join('');
+
+  // Stereo canvas params
+  sParams.dmg = R.dmg / 100;
+  sParams.color = R.c;
+  sParams.tinnitus = tin;
+}
+
+function hexToRgb(hex) {
+  const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r ? `${parseInt(r[1],16)},${parseInt(r[2],16)},${parseInt(r[3],16)}` : '61,127,255';
+}
+
+// ─── HOTSPOTS ─────────────────────────────────────────────
+function toggleHs(id) {
+  if (activeHs === id) {
+    document.getElementById(id).classList.remove('active');
+    activeHs = null;
+  } else {
+    if (activeHs) document.getElementById(activeHs).classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    activeHs = id;
+  }
+}
+
+// ─── STEREOCILIA CANVAS ───────────────────────────────────
+const sc  = document.getElementById('sCanvas');
+const sct = sc.getContext('2d');
+const sParams = { dmg: 0, color: '#1dd6a0', tinnitus: false, t: 0 };
+
+function resizeSC() {
+  sc.width  = sc.offsetWidth  * devicePixelRatio;
+  sc.height = sc.offsetHeight * devicePixelRatio;
+}
+window.addEventListener('resize', resizeSC);
+
+(function drawSC() {
+  resizeSC();
+  const W = sc.width, H = sc.height;
+  const ctx = sct, t = sParams.t, dmg = sParams.dmg;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Dark bg
+  ctx.fillStyle = '#0c0f18';
+  ctx.fillRect(0,0,W,H);
+
+  // Subtle grid
+  ctx.strokeStyle = 'rgba(61,127,255,0.04)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += W/12) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+
+  const COLS = 16, ROWS = 5;
+  const cW = W/COLS, cH = H/ROWS;
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const px = col * cW + cW/2;
+      const baseY = H - row * cH - cH * 0.25;
+      const prog = (col/COLS) + (row/ROWS) * 0.4;
+      const isDmg = prog < dmg || (dmg > 0.4 && Math.random() < dmg * 0.25);
+      const h = cH * (isDmg ? (0.15 + Math.random()*0.25) : (0.55 + Math.random()*0.35));
+      const wb = isDmg
+        ? Math.sin(t*9 + col*0.8) * 14 * dmg
+        : Math.sin(t*2.2 + col*0.6 + row*0.4) * 4 * (1 - dmg*0.6);
+
+      ctx.save();
+      ctx.translate(px + wb, baseY);
+
+      const g = ctx.createLinearGradient(0,0,0,-h);
+      g.addColorStop(0, isDmg ? 'rgba(255,59,59,0.1)'  : 'rgba(61,127,255,0.15)');
+      g.addColorStop(1, isDmg ? 'rgba(255,80,80,0.75)' : 'rgba(120,185,255,0.9)');
+      ctx.strokeStyle = g;
+      ctx.lineWidth   = isDmg ? 1 : 1.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0,0);
+      if (isDmg && dmg > 0.55) {
+        ctx.quadraticCurveTo(wb*2, -h*0.45, wb*3.5+6, -h*(0.4+Math.random()*0.35));
+      } else {
+        ctx.quadraticCurveTo(wb*0.4, -h*0.6, wb*0.15, -h);
+      }
+      ctx.stroke();
+
+      if (!isDmg || dmg < 0.45) {
+        ctx.fillStyle = isDmg ? 'rgba(255,140,0,0.6)' : 'rgba(150,210,255,0.9)';
+        ctx.beginPath(); ctx.arc(wb*0.15, -h, isDmg?1.5:2.5, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Damage glow
+  if (dmg > 0) {
+    const fg = ctx.createRadialGradient(W*0.5, H*0.5, 0, W*0.5, H*0.5, W*0.55);
+    fg.addColorStop(0, `rgba(255,59,59,${dmg*0.14*(0.8+Math.sin(t*5)*0.2)})`);
+    fg.addColorStop(1, 'transparent');
+    ctx.fillStyle = fg; ctx.fillRect(0,0,W,H);
+  }
+
+  sParams.t += 0.016;
+  requestAnimationFrame(drawSC);
+})();
+
+// ─── TIMER ────────────────────────────────────────────────
+setInterval(() => {
+  secs++;
+  const m = String(Math.floor(secs/60)).padStart(2,'0');
+  const s = String(secs%60).padStart(2,'0');
+  document.getElementById('mcTimer').textContent = `${m}:${s}`;
+}, 1000);
+
+// ─── MODAL ────────────────────────────────────────────────
+function openModal() {
+  const R = risk(db);
+  const cells = Math.round(15000 * R.rec / 100);
+  let adv = db < 85 ? 'Paparan aman. Lanjutkan aktivitas normal.'
+    : db < 100 ? 'Gunakan pelindung telinga. Batasi durasi paparan.'
+    : db < 115 ? 'HENTIKAN SEGERA. Konsultasi audiolog. Kerusakan permanen.'
+    : 'DARURAT MEDIS. Ketulian permanen. Segera cari bantuan medis.';
+
+  document.getElementById('r-db').textContent    = db + ' dB';
+  document.getElementById('r-db').style.color    = R.c;
+  document.getElementById('r-risk').textContent  = R.label;
+  document.getElementById('r-risk').style.color  = R.c;
+  document.getElementById('r-cells').textContent = cells.toLocaleString('id') + ' sel';
+  document.getElementById('r-rec').textContent   = R.rec + '%';
+  document.getElementById('r-tin').textContent   = db >= 100 ? '⚡ Aktif' : '✓ Tidak Terdeteksi';
+  document.getElementById('r-tin').style.color   = db >= 100 ? 'var(--danger)' : 'var(--safe)';
+  document.getElementById('r-advice').textContent = adv;
+
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+function closeMB(e) { if (e.target === document.getElementById('modalBg')) closeModal(); }
+function exportRep() { closeModal(); toast('Laporan sedang diproses…'); }
+
+// ─── TOAST ────────────────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// ─── INIT ────────────────────────────────────────────────
+setDb(85);
+</script>
+</body>
+</html>
